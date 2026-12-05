@@ -62,7 +62,7 @@ Esegue una suite isolata su database temporaneo per verificare header HTTP, flus
 python -m pytest -v
 ```
 
-![Automated Pytest Suite Output](docs/pytest-passed.png)
+![Automated Pytest Suite Output](docs/pytest-passed.PNG)
 
 ---
 
