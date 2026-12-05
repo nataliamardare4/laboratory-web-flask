@@ -1,62 +1,72 @@
-﻿# Lab Web Flask — Secured Todo List
+﻿# Lab Web Flask — Secured To-Do List
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-Web%20App-000000?style=flat-square&logo=flask&logoColor=white)
-![SQLite3](https://img.shields.io/badge/SQLite3-Parameterized%20SQL-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Jinja2](https://img.shields.io/badge/Jinja2-HTML5%20%2F%20CSS3-F05138?style=flat-square)
-![Security](https://img.shields.io/badge/Security-Anti--SQLi%20%7C%20Anti--XSS%20%7C%20Headers-10B981?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-38BDF8?style=flat-square)
+Applicazione web CRUD per la gestione di attività (**To-Do List**) sviluppata in **Python** e **Flask** con persistenza su **SQLite3**, **Jinja2**, **HTML5/CSS3**, misure di sicurezza applicativa (anti-SQLi, anti-XSS, pattern **PRG** e **HTTP Security Headers** parametrizzati) e test automatici con **`pytest`**.
 
-> **Tags:** `python` `flask` `sqlite3` `jinja2` `html5` `css3` `web-security` `sql-injection-prevention` `xss-prevention` `http-headers` `todo-list` `portfolio-project`
-
-## Collegamenti / Links
-
-- **Repository GitHub:** [https://github.com/nataliamardare4/laboratory-web-flask](https://github.com/nataliamardare4/laboratory-web-flask)
-- **Presentazione del progetto (PDF) / Project Presentation (PDF):** [docs/project-presentation.pdf](./docs/project-presentation.pdf)
+Web CRUD task-management application (**To-Do List**) built with **Python** and **Flask** using **SQLite3** persistence, **Jinja2**, **HTML5/CSS3**, application security controls (SQLi/XSS mitigation, **PRG** pattern, and parameterized **HTTP Security Headers**), and automated **`pytest`** tests.
 
 ---
 
-## Descrizione (Italiano)
+## Risorse del progetto / Project Resources
 
-**Lab Web Flask** è un'applicazione web **To-Do List** sviluppata in **Python** e **Flask** con persistenza su **SQLite3**, **Jinja2**, **HTML5** e un foglio di stile **CSS tech** scuro con accenti ciano e indaco.
-
-Il progetto unisce funzionalità applicative complete — creazione, completamento, filtraggio per stato ed eliminazione dei task tramite pattern *Post/Redirect/Get* — a misure concrete di sicurezza web:
-
-- **Prevenzione SQL Injection:** tutte le query verso SQLite3 utilizzano segnaposto parametrizzati (`?`) e tuple di parametri vincolati, evitando qualsiasi concatenazione di stringhe e affiancando vincoli `CHECK` a livello di schema.
-- **Prevenzione XSS (Cross-Site Scripting):** rendering affidato ai template Jinja2 con auto-escaping attivo, assenza di filtri `| safe` su input utente, normalizzazione e limite di lunghezza lato server, oltre a whitelist su priorità e filtri.
-- **Response Headers HTTP parametrizzati:** configurazione centralizzata in `config.py` e applicata a ogni risposta tramite `@app.after_request` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`).
+* **Repository:** `https://github.com/nataliamardare4/laboratory-web-flask`
+* **Presentazione PDF / Project Deck:** [`docs/project-presentation.pdf`](./docs/project-presentation.pdf)
+* **Portfolio Web / Web Portfolio:** `https://nataliamardare4.github.io`
+* **Licenza / License:** [`LICENSE`](./LICENSE) (MIT License)
 
 ---
 
-## Description (English)
+## Architettura e funzionalità / Architecture & Features
 
-**Lab Web Flask** is a **To-Do List** web application built with **Python** and **Flask**, backed by **SQLite3**, **Jinja2**, **HTML5**, and a dark **tech-styled CSS** theme with cyan and indigo accents.
-
-The project combines full task workflow management — task creation, status toggling, status filtering, and deletion via the *Post/Redirect/Get* pattern — with practical application security controls:
-
-- **SQL Injection Prevention:** all SQLite3 queries rely on parameterized `?` placeholders and bound parameter tuples rather than string concatenation, reinforced by `CHECK` constraints in the database schema.
-- **XSS (Cross-Site Scripting) Prevention:** Jinja2 auto-escaping remains enabled on templates without `| safe` on user input, paired with server-side whitespace normalization, length limits, and allowlisted priorities and filters.
-- **Parameterized HTTP Response Headers:** security headers are defined centrally in `config.py` and attached to every response via `@app.after_request` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`).
+* **Struttura modulare (`app.py`, `config.py`, `db/schema.sql`, `db/database.py`, `templates/`, `static/`, `tests/`):** separazione chiara tra configurazione, accesso al database, rotte HTTP, template e test.
+* **Pattern Post / Redirect / Get (PRG):** dopo operazioni di creazione, modifica stato o eliminazione il server risponde con redirect HTTP, evitando il reinvio accidentale del modulo (`POST`) al ricaricamento della pagina.
+* **Filtri e priorità:** visualizzazione attività (`all`, `open`, `done`) e gestione priorità con validazione lato server e vincoli `CHECK` su SQLite.
+* **Interfaccia dark tech:** layout curato in HTML5 e CSS3 con attenzione alla leggibilità e alla separazione tra struttura e stile.
 
 ---
 
-## Struttura del progetto / Project Structure
+## Sicurezza applicativa / Application Security
 
-```text
-lab_web_flask/
-├── app.py                  # Application factory, routes (PRG), validation & after_request headers
-├── config.py               # Centralized configuration & parameterized SECURITY_HEADERS
-├── requirements.txt        # Python dependencies (Flask)
-├── db/
-│   ├── schema.sql          # SQLite3 table definition & CHECK constraints
-│   └── database.py         # Connection lifecycle & parameterized SQL queries (?, ?)
-├── templates/
-│   ├── base.html           # Base HTML5 layout
-│   └── index.html          # Jinja2 template with auto-escaping enabled
-└── static/
-    └── style.css           # Tech-styled dark UI stylesheet
+| Area / Control | Implementazione / Implementation | Obiettivo / Purpose |
+| :--- | :--- | :--- |
+| **SQL Injection** | Query SQL parametrizzate con segnaposto `?` in `db/database.py` e vincoli `CHECK` in `db/schema.sql` | Impedire che input malevoli alterino la query o la struttura del database |
+| **Cross-Site Scripting (XSS)** | Auto-escaping attivo nei template **Jinja2** e validazione/normalizzazione input in `app.py` | Evitare l'esecuzione di script o markup non attendibile nel browser |
+| **HTTP Security Headers** | Dizionario parametrizzato in `config.py` applicato tramite `@app.after_request` | Rafforzare la difesa del browser (`X-Content-Type-Options`, `X-Frame-Options`, `Content-Security-Policy`, `Referrer-Policy`, `Permissions-Policy`) |
+| **Flusso PRG** | Redirect dopo `POST` e parametri tipizzati (`<int:task_id>`) | Ridurre errori di stato, input non validi e reinvii duplicati |
+
+---
+
+## Avvio in locale e test / Local Setup & Automated Tests
+
+### 1. Ambiente virtuale e dipendenze / Virtual Environment & Dependencies
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install pytest
+```
+
+### 2. Avvio dell'applicazione / Run the App
+
+```powershell
+flask --app app run --debug
+```
+
+Poi apri nel browser `http://127.0.0.1:5000/`.
+
+### 3. Suite di test automatici / Automated Tests (`pytest`)
+
+Esegue una suite isolata su database temporaneo per verificare header HTTP, flusso PRG, salvataggio letterale di payload SQLi, escaping HTML contro XSS e gestione di titoli vuoti:
+
+```powershell
+python -m pytest -v
+```
+
+![Automated Pytest Suite Output](docs/pytest-passed.png)
+
+---
 
 ## Licenza e Copyright / License & Copyright
 
-- **Copyright:** `© 2026 Natalia Mardare`
-- **Licenza / License:** Distribuito sotto **Licenza MIT** — consulta il file [LICENSE](./LICENSE) per i dettagli completi. / Released under the **MIT License** — see the [LICENSE](./LICENSE) file for full details.
+* **Copyright:** `© 2026 Natalia Mardare`
+* **Licenza / License:** Rilasciato sotto **MIT License** — consulta il file [`LICENSE`](./LICENSE) per i termini completi. / Released under the **MIT License** — see [`LICENSE`](./LICENSE) for full terms.
