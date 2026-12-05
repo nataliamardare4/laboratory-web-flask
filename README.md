@@ -12,7 +12,7 @@
   
 
 - **Repository GitHub:** [https://github.com/nataliamardare4/laboratory-web-flask](https://github.com/nataliamardare4/laboratory-web-flask)
-- **Presentazione PDF del progetto / Project PDF Presentation:** [docs/project-presentation.pdf](./docs/project-presentation.pdf) *(aggiorna il percorso se salvi il PDF con un altro nome o in un'altra cartella)*
+- **Presentazione PDF del progetto / Project PDF Presentation:** [docs/project-presentation.pdf](./docs/project-presentation.pdf)
 
 ---
 
