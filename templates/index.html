@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Task Queue // Flask Lab{% endblock %}
+
+{% block content %}
+  <header class="top-bar">
+    <div>
+      <span class="badge">SQLITE3 · JINJA2 · SECURED</span>
+      <h1>Task Queue</h1>
+      <p class="subtitle">Gestione attività con query parametrizzate e header HTTP controllati</p>
+    </div>
+    <nav class="filters" aria-label="Filtro task">
+      <a class="chip {% if current_filter == 'all' %}active{% endif %}" href="{{ url_for('index', filter='all') }}">Tutti</a>
+      <a class="chip {% if current_filter == 'open' %}active{% endif %}" href="{{ url_for('index', filter='open') }}">Attivi</a>
+      <a class="chip {% if current_filter == 'done' %}active{% endif %}" href="{{ url_for('index', filter='done') }}">Completati</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <section class="alerts" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endwith %}
+
+  <section class="panel">
+    <form class="task-form" method="post" action="{{ url_for('add_task') }}">
+      <div class="field grow">
+        <label for="title">Nuovo task</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          maxlength="120"
+          placeholder="Es. Verificare query parametrizzate e header CSP..."
+          required
+        >
+      </div>
+      <div class="field">
+        <label for="priority">Priorità</label>
+        <select id="priority" name="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="field align-end">
+        <button type="submit" class="btn btn-primary">+ Aggiungi</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    {% if tasks %}
+      <ul class="task-list">
+        {% for task in tasks %}
+          <li class="task-item {% if task.done %}is-done{% endif %}">
+            <div class="task-main">
+              <form method="post" action="{{ url_for('toggle', task_id=task.id) }}">
+                <button type="submit" class="check-btn" title="Cambia stato">
+                  {{ "✓" if task.done else "○" }}
+                </button>
+              </form>
+              <div class="task-meta">
+                <span class="task-title">{{ task.title }}</span>
+                <span class="tag tag-{{ task.priority }}">{{ task.priority }}</span>
+              </div>
+            </div>
+            <form method="post" action="{{ url_for('remove', task_id=task.id) }}">
+              <button type="submit" class="btn btn-ghost" title="Elimina task">Elimina</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">Nessun task in questa vista. Aggiungine uno qui sopra.</p>
+    {% endif %}
+  </section>
+{% endblock %}
