@@ -33,3 +33,23 @@ Designed both as a hands-on lab and as a portfolio project, it pairs core task m
 - **SQL Injection Prevention:** all SQLite3 queries use parameterized ? placeholders and bound parameter tuples instead of string concatenation.
 - **XSS (Cross-Site Scripting) Prevention:** Jinja2 template auto-escaping is preserved, paired with server-side input validation/normalization and allowlisted priorities and filters.
 - **Parameterized Response Headers:** security headers are centralized in config.py and injected on every response via @app.after_request (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, Content-Security-Policy).
+
+---
+
+## Struttura del progetto / Project Structure
+
+```text
+lab_web_flask/
+├── app.py                  # Application factory, routes (PRG), validation & after_request headers
+├── config.py               # Centralized configuration & parameterized SECURITY_HEADERS
+├── requirements.txt        # Python dependencies (Flask)
+├── db/
+│   ├── schema.sql          # SQLite3 table definition & CHECK constraints
+│   └── database.py         # Connection lifecycle & parameterized SQL queries (?, ?)
+├── templates/
+│   ├── base.html           # Base HTML5 layout
+│   └── index.html          # Jinja2 template with auto-escaping enabled
+└── static/
+    └── style.css           # Tech-styled dark UI stylesheet
+
+    
