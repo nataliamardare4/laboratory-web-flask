@@ -55,3 +55,8 @@ lab_web_flask/
 │   └── index.html          # Jinja2 template with auto-escaping enabled
 └── static/
     └── style.css           # Tech-styled dark UI stylesheet
+
+## Licenza e Copyright / License & Copyright
+
+- **Copyright:** `© 2026 Natalia Mardare`
+- **Licenza / License:** Distribuito sotto **Licenza MIT** — consulta il file [LICENSE](./LICENSE) per i dettagli completi. / Released under the **MIT License** — see the [LICENSE](./LICENSE) file for full details.
